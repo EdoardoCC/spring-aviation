@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="${compagnie.nom}">Détails Compagnie</title>
+    <style>
+        body { font-family: sans-serif; margin: 40px; }
+        table { border-collapse: collapse; width: 100%; margin-top: 20px; }
+        th, td { border: 1px solid #ddd; padding: 12px; text-align: left; }
+        .back-link { display: inline-block; margin-bottom: 20px; }
+    </style>
+</head>
+<body>
+    <a href="/" class="back-link">List</a>
+    
+    <h1 th:text="'Flotte de ' + ${compagnie.nom}">Nom Compagnie</h1>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Constructeur</th>
+                <th>Modèle</th>
+                <th>Nombre d'appareils</th>
+                <th>Passagers Max</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="f : ${compagnie.flottes}">
+                <td th:text="${f.avion.constructeur}">Airbus</td>
+                <td th:text="${f.avion.modele}">A320</td>
+                <td th:text="${f.nombre}">10</td>
+                <td th:text="${f.avion.nbrePassMax}">180</td>
+            </tr>
+        </tbody>
+    </table>
+</body>
+</html>

@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Ajouter une Compagnie</title>
+
+</head>
+<body>
+    <h1>Ajouter une nouvelle Compagnie</h1>
+    
+    <form th:action="@{/admin/compagnie/save}" th:object="${compagnie}" method="post">
+        <div class="form-group">
+            <label>ID:</label>
+            <input type="text" th:field="*{id}" required />
+        </div>
+        
+        <div class="form-group">
+            <label>Nom compagnie:</label>
+            <input type="text" th:field="*{nom}" required />
+        </div>
+        
+        <button type="submit">Enregistrer</button>
+    </form>
+    
+    <br>
+    <a href="/">Retourner</a>
+</body>
+</html>

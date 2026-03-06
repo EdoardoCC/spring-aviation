@@ -1,0 +1,42 @@
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Aviation - Liste des Compagnies</title>
+    <style>
+      body {
+        margin: 40px;
+      }
+      ul {
+        list-style-type: none;
+        padding: 0;
+      }
+      li {
+        margin: 10px 0;
+      }
+      a {
+        text-decoration: none;
+        color: #3498db;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Gestion des Compagnies Aériennes</h1>
+
+    <ul>
+      <li th:each="comp : ${compagnies}">
+        <a th:href="@{/compagnie/{id}(id=${comp.id})}" th:text="${comp.nom}">
+          Nom compagnie
+        </a>
+      </li>
+    </ul>
+
+    <div class="admin-section">
+      <p>
+        <a href="/admin/compagnie/ajout" style="color: #27ae60">
+          Ajouter une nouvelle compagnie
+        </a>
+      </p>
+    </div>
+  </body>
+</html>
